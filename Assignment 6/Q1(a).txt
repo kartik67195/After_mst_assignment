@@ -1,0 +1,80 @@
+#include <iostream>
+using namespace std;
+
+struct Node{
+    int data;
+    Node *prev,*next;
+};
+
+Node* head=0;
+
+void insertFirst(int x){
+    Node* n=new Node;
+    n->data=x; n->prev=0; n->next=head;
+    if(head) head->prev=n;
+    head=n;
+}
+
+void insertLast(int x){
+    Node* n=new Node;
+    n->data=x; n->next=0;
+    if(!head){
+        n->prev=0; head=n; return;
+    }
+    Node* t=head;
+    while(t->next) t=t->next;
+    t->next=n; n->prev=t;
+}
+
+void insertAfter(int key,int x){
+    Node* t=head;
+    while(t && t->data!=key) t=t->next;
+    if(!t) return;
+    Node* n=new Node;
+    n->data=x;
+    n->next=t->next;
+    n->prev=t;
+    if(t->next) t->next->prev=n;
+    t->next=n;
+}
+
+void deleteNode(int x){
+    Node* t=head;
+    while(t && t->data!=x) t=t->next;
+    if(!t) return;
+    if(t->prev) t->prev->next=t->next;
+    else head=t->next;
+    if(t->next) t->next->prev=t->prev;
+    delete t;
+}
+
+bool searchNode(int x){
+    Node* t=head;
+    while(t){
+        if(t->data==x) return true;
+        t=t->next;
+    }
+    return false;
+}
+
+void display(){
+    Node* t=head;
+    while(t){
+        cout<<t->data<<" ";
+        t=t->next;
+    }
+    cout<<endl;
+}
+
+int main(){
+    int ch,x,y;
+    while(cin>>ch){
+        if(ch==0) break;
+        if(ch==1){ cin>>x; insertFirst(x); }
+        else if(ch==2){ cin>>x; insertLast(x); }
+        else if(ch==3){ cin>>y>>x; insertAfter(y,x); }
+        else if(ch==4){ cin>>x; deleteNode(x); }
+        else if(ch==5){ cin>>x; cout<<(searchNode(x)?"Found":"Not Found")<<endl; }
+        else if(ch==6) display();
+    }
+}

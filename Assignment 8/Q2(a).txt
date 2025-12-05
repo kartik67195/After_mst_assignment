@@ -1,0 +1,63 @@
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* left;
+    Node* right;
+};
+
+Node* insert(Node* root,int x)
+{
+    if(root==NULL)
+    {
+        Node* t=new Node();
+        t->data=x;
+        t->left=NULL;
+        t->right=NULL;
+        return t;
+    }
+    if(x<root->data)
+        root->left=insert(root->left,x);
+    else if(x>root->data)
+        root->right=insert(root->right,x);
+    return root;
+}
+
+int searchR(Node* root,int key)
+{
+    if(root==NULL) return 0;
+    if(root->data==key) return 1;
+    if(key<root->data) return searchR(root->left,key);
+    return searchR(root->right,key);
+}
+
+int searchNR(Node* root,int key)
+{
+    Node* cur=root;
+    while(cur!=NULL)
+    {
+        if(cur->data==key) return 1;
+        if(key<cur->data) cur=cur->left;
+        else cur=cur->right;
+    }
+    return 0;
+}
+
+int main()
+{
+    Node* root=NULL;
+    int n,x;
+    cin>>n;
+    for(int i=0;i<n;i++)
+    {
+        cin>>x;
+        root=insert(root,x);
+    }
+
+    int key;
+    cin>>key;
+
+    cout<<searchR(root,key)<<" "<<searchNR(root,key);
+}

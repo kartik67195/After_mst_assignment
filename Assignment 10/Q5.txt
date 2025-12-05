@@ -1,0 +1,63 @@
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* next;
+};
+
+int main()
+{
+    int n;
+    cin>>n;
+
+    Node* head=NULL;
+    Node* tail=NULL;
+
+    for(int i=0;i<n;i++)
+    {
+        Node* temp=new Node();
+        cin>>temp->data;
+        temp->next=NULL;
+
+        if(head==NULL)
+        {
+            head=temp;
+            tail=temp;
+        }
+        else
+        {
+            tail->next=temp;
+            tail=temp;
+        }
+    }
+
+    int pos;
+    cin>>pos;
+
+    Node* t1=head;
+    Node* t2=head;
+
+    for(int i=1;i<pos;i++) t2=t2->next;
+    while(t1->next!=NULL) t1=t1->next;
+    t1->next=t2;
+
+    int hash[1000]={0};
+    Node* cur=head;
+    int flag=0;
+
+    while(cur!=NULL)
+    {
+        if(hash[(long long)cur%1000]==1)
+        {
+            flag=1;
+            break;
+        }
+        hash[(long long)cur%1000]=1;
+        cur=cur->next;
+    }
+
+    if(flag==1) cout<<"true";
+    else cout<<"false";
+}

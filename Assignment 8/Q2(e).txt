@@ -1,0 +1,71 @@
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* left;
+    Node* right;
+};
+
+Node* insert(Node* root,int x)
+{
+    if(root==NULL)
+    {
+        Node* t=new Node();
+        t->data=x;
+        t->left=NULL;
+        t->right=NULL;
+        return t;
+    }
+    if(x<root->data) root->left=insert(root->left,x);
+    else root->right=insert(root->right,x);
+    return root;
+}
+
+Node* maxNode(Node* root)
+{
+    while(root->right!=NULL)
+        root=root->right;
+    return root;
+}
+
+Node* predecessor(Node* root,int key)
+{
+    Node* pre=NULL;
+    while(root!=NULL)
+    {
+        if(key>root->data)
+        {
+            pre=root;
+            root=root->right;
+        }
+        else if(key<root->data)
+            root=root->left;
+        else
+        {
+            if(root->left!=NULL)
+                pre=maxNode(root->left);
+            break;
+        }
+    }
+    return pre;
+}
+
+int main()
+{
+    Node* root=NULL;
+    int n,x;
+    cin>>n;
+    for(int i=0;i<n;i++)
+    {
+        cin>>x;
+        root=insert(root,x);
+    }
+
+    int key;
+    cin>>key;
+
+    Node* p=predecessor(root,key);
+    if(p!=NULL) cout<<p->data;
+}

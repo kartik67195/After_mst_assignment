@@ -1,0 +1,57 @@
+#include <iostream>
+using namespace std;
+
+int heap[50];
+int n=0;
+
+void insert(int x)
+{
+    int i=n;
+    heap[n++]=x;
+
+    while(i!=0 && heap[(i-1)/2]<heap[i])
+    {
+        int t=heap[i];
+        heap[i]=heap[(i-1)/2];
+        heap[(i-1)/2]=t;
+        i=(i-1)/2;
+    }
+}
+
+int del()
+{
+    int root=heap[0];
+    heap[0]=heap[--n];
+
+    int i=0;
+
+    while(2*i+1<n)
+    {
+        int j=2*i+1;
+        if(j+1<n && heap[j+1]>heap[j]) j++;
+
+        if(heap[i]<heap[j])
+        {
+            int t=heap[i];
+            heap[i]=heap[j];
+            heap[j]=t;
+            i=j;
+        }
+        else break;
+    }
+
+    return root;
+}
+
+int main()
+{
+    insert(10);
+    insert(40);
+    insert(30);
+    insert(20);
+
+    cout<<del()<<" ";
+    cout<<del()<<" ";
+    cout<<del()<<" ";
+    cout<<del();
+}

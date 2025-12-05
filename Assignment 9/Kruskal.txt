@@ -1,0 +1,73 @@
+#include <iostream>
+using namespace std;
+
+int parent[20];
+
+int findp(int i)
+{
+    while(parent[i]!=i)
+        i=parent[i];
+    return i;
+}
+
+void uni(int i,int j)
+{
+    int a=findp(i);
+    int b=findp(j);
+    parent[a]=b;
+}
+
+void kruskal(int cost[20][20], int n)
+{
+    for(int i=0;i<n;i++)
+        parent[i]=i;
+
+    int edge=0,mincost=0;
+
+    while(edge<n-1)
+    {
+        int min=999,u=0,v=0;
+
+        for(int i=0;i<n;i++)
+        {
+            for(int j=0;j<n;j++)
+            {
+                if(cost[i][j]<min)
+                {
+                    min=cost[i][j];
+                    u=i;
+                    v=j;
+                }
+            }
+        }
+
+        int a=findp(u);
+        int b=findp(v);
+
+        if(a!=b)
+        {
+            cout<<u<<" "<<v<<" "<<min<<endl;
+            mincost+=min;
+            uni(u,v);
+            edge++;
+        }
+
+        cost[u][v]=999;
+        cost[v][u]=999;
+    }
+
+    cout<<mincost;
+}
+
+int main()
+{
+    int n;
+    cin>>n;
+
+    int cost[20][20];
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++)
+            cin>>cost[i][j];
+
+    kruskal(cost,n);
+}

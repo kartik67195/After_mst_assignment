@@ -1,0 +1,40 @@
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* left;
+    Node* right;
+};
+
+Node* create(int x)
+{
+    Node* t=new Node();
+    t->data=x;
+    t->left=NULL;
+    t->right=NULL;
+    return t;
+}
+
+int check(Node* root,int min,int max)
+{
+    if(root==NULL) return 1;
+
+    if(root->data<min || root->data>max)
+        return 0;
+
+    return check(root->left,min,root->data-1) &&
+           check(root->right,root->data+1,max);
+}
+
+int main()
+{
+    Node* root=create(10);
+    root->left=create(5);
+    root->right=create(20);
+    root->left->left=create(3);
+    root->left->right=create(7);
+
+    cout<<check(root,-999,999);
+}

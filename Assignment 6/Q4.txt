@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+struct Node{
+    int data;
+    Node* prev;
+    Node* next;
+};
+
+bool isPalindrome(Node* head){
+    if(!head || !head->next) return true;
+    Node* tail=head;
+    while(tail->next) tail=tail->next;
+    while(head!=tail && tail->next!=head){
+        if(head->data!=tail->data) return false;
+        head=head->next;
+        tail=tail->prev;
+    }
+    return true;
+}
+
+int main(){
+    int n,x;
+    cin>>n;
+    Node *head=0,*t=0;
+    for(int i=0;i<n;i++){
+        cin>>x;
+        Node* p=new Node;
+        p->data=x; p->next=0; p->prev=t;
+        if(!head) head=p;
+        else t->next=p;
+        t=p;
+    }
+    cout<<(isPalindrome(head)?"True":"False");
+}

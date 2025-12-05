@@ -1,0 +1,80 @@
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* left;
+    Node* right;
+};
+
+Node* insert(Node* root,int x)
+{
+    if(root==NULL)
+    {
+        Node* t=new Node();
+        t->data=x;
+        t->left=NULL;
+        t->right=NULL;
+        return t;
+    }
+    if(x<root->data) root->left=insert(root->left,x);
+    else if(x>root->data) root->right=insert(root->right,x);
+    return root;
+}
+
+Node* minNode(Node* root)
+{
+    while(root->left!=NULL)
+        root=root->left;
+    return root;
+}
+
+Node* del(Node* root,int key)
+{
+    if(root==NULL) return root;
+
+    if(key<root->data)
+        root->left=del(root->left,key);
+    else if(key>root->data)
+        root->right=del(root->right,key);
+    else
+    {
+        if(root->left==NULL)
+            return root->right;
+        else if(root->right==NULL)
+            return root->left;
+
+        Node* t=minNode(root->right);
+        root->data=t->data;
+        root->right=del(root->right,t->data);
+    }
+    return root;
+}
+
+int height(Node* root)
+{
+    if(root==NULL) return 0;
+    int l=height(root->left);
+    int r=height(root->right);
+    if(l>r) return l+1;
+    else return r+1;
+}
+
+int main()
+{
+    Node* root=NULL;
+    int n,x;
+    cin>>n;
+    for(int i=0;i<n;i++)
+    {
+        cin>>x;
+        root=insert(root,x);
+    }
+
+    int d;
+    cin>>d;
+    root=del(root,d);
+
+    cout<<height(root);
+}

@@ -1,0 +1,51 @@
+#include <iostream>
+using namespace std;
+
+void prim(int cost[20][20], int n)
+{
+    int visited[20]={0};
+    visited[0]=1;
+
+    int edge=0,mincost=0;
+
+    while(edge<n-1)
+    {
+        int min=999,u=0,v=0;
+
+        for(int i=0;i<n;i++)
+        {
+            if(visited[i]==1)
+            {
+                for(int j=0;j<n;j++)
+                {
+                    if(visited[j]==0 && cost[i][j]<min)
+                    {
+                        min=cost[i][j];
+                        u=i;
+                        v=j;
+                    }
+                }
+            }
+        }
+
+        cout<<u<<" "<<v<<" "<<min<<endl;
+        mincost+=min;
+        visited[v]=1;
+        edge++;
+    }
+
+    cout<<mincost;
+}
+
+int main()
+{
+    int n;
+    cin>>n;
+
+    int cost[20][20];
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++)
+            cin>>cost[i][j];
+
+    prim(cost,n);
+}

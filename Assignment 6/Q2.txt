@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+struct Node{
+    int data;
+    Node* next;
+};
+
+Node* head=0;
+
+void create(int arr[], int n){
+    for(int i=0;i<n;i++){
+        Node* t=new Node;
+        t->data=arr[i];
+        if(!head){
+            head=t; t->next=t;
+        }else{
+            Node* p=head;
+            while(p->next!=head) p=p->next;
+            p->next=t; t->next=head;
+        }
+    }
+}
+
+void display(){
+    Node* t=head;
+    do{
+        cout<<t->data<<" ";
+        t=t->next;
+    }while(t!=head);
+}
+
+int main(){
+    int n; cin>>n;
+    int a[1000];
+    for(int i=0;i<n;i++) cin>>a[i];
+    create(a,n);
+    display();
+}
